@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المواقع - معاينة التصميم</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/app.css">
+    <style>
+        .preview-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(17, 24, 39, 0.98);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 20px;
+            z-index: 200;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            justify-content: center;
+        }
+        .preview-nav button {
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .preview-nav button:hover,
+        .preview-nav button.active {
+            background: var(--accent-blue-glow);
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+        .preview-section {
+            display: none;
+            padding-bottom: 70px;
+        }
+        .preview-section.active {
+            display: block;
+        }
+        .preview-label {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-purple);
+            color: white;
+            padding: 4px 20px;
+            border-radius: 0 0 10px 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            z-index: 300;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="preview-label">معاينة التصميم — DESIGN PREVIEW</div>
+
+    <!-- ===== LOGIN PAGE ===== -->
+    <div id="page-login" class="preview-section active">
+        <div class="login-wrapper">
+            <div class="login-card">
+                <div class="login-logo">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-login">
+                    <h1 class="brand-title">نظام إدارة مواقع تاج العمارة</h1>
+                    <p class="brand-subtitle">إدارة العمالة والمعدات</p>
+                </div>
+                <form onsubmit="return false;">
+                    <div class="form-group">
+                        <label>اسم المستخدم</label>
+                        <input type="text" class="form-control" placeholder="أدخل اسم المستخدم" value="admin">
+                    </div>
+                    <div class="form-group">
+                        <label>رمز الدخول (4 أرقام)</label>
+                        <div class="pin-input-group">
+                            <input type="password" class="pin-input" maxlength="1" value="•">
+                            <input type="password" class="pin-input" maxlength="1" value="•">
+                            <input type="password" class="pin-input" maxlength="1" value="•">
+                            <input type="password" class="pin-input" maxlength="1" value="•">
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg btn-block" style="margin-top: 24px;" onclick="showPage('page-sites')">
+                        تسجيل الدخول
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== SITE SELECTION ===== -->
+    <div id="page-sites" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-admin')">⚙️ <span>لوحة التحكم</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">📍</span> اختر الموقع</h1>
+                </div>
+                <div class="sites-grid">
+                    <button class="site-card" onclick="showPage('page-dashboard')" style="width:100%;">
+                        <div class="site-icon">🏗️</div>
+                        <div class="site-name">موقع المشروع الأول</div>
+                        <div class="site-status registered">✅ تم تسجيل العمالة اليوم</div>
+                    </button>
+                    <button class="site-card" onclick="showPage('page-dashboard')" style="width:100%;">
+                        <div class="site-icon">🏗️</div>
+                        <div class="site-name">موقع المشروع الثاني</div>
+                        <div class="site-status not-registered">⏳ لم يتم التسجيل</div>
+                    </button>
+                    <button class="site-card" onclick="showPage('page-dashboard')" style="width:100%;">
+                        <div class="site-icon">🏗️</div>
+                        <div class="site-name">موقع المشروع الثالث</div>
+                        <div class="site-status registered">✅ تم تسجيل العمالة اليوم</div>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== SITE DASHBOARD ===== -->
+    <div id="page-dashboard" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="showPage('page-sites'); return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-site">
+                    <span class="site-dot"></span>
+                    <span>موقع المشروع الأول</span>
+                </div>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-sites')">🔄 <span>تغيير الموقع</span></button>
+                    <button class="nav-link" onclick="showPage('page-admin')">⚙️ <span>لوحة التحكم</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">📊</span> موقع المشروع الأول</h1>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">2026/02/15 - السبت</span>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">👷</div>
+                        <div class="stat-info">
+                            <div class="stat-value">24</div>
+                            <div class="stat-label">عمال اليوم</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">🔨</div>
+                        <div class="stat-info">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">حرفيين اليوم</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon amber">🔧</div>
+                        <div class="stat-info">
+                            <div class="stat-value">47</div>
+                            <div class="stat-label">إجمالي المعدات</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">📦</div>
+                        <div class="stat-info">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">تحويلات واردة</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2><span class="card-title-icon">⚡</span> الإجراءات السريعة</h2>
+                    </div>
+                    <div class="quick-actions">
+                        <a href="#" class="action-card" onclick="showPage('page-workforce'); return false;">
+                            <div class="action-icon">👷</div>
+                            <span class="action-label">تسجيل العمالة</span>
+                        </a>
+                        <a href="#" class="action-card green" onclick="showPage('page-tools'); return false;">
+                            <div class="action-icon">🔧</div>
+                            <span class="action-label">المعدات</span>
+                        </a>
+                        <a href="#" class="action-card amber" onclick="showPage('page-transfers'); return false;">
+                            <div class="action-icon">🔄</div>
+                            <span class="action-label">التحويلات</span>
+                            <span class="action-badge">2</span>
+                        </a>
+                        <a href="#" class="action-card purple" onclick="return false;">
+                            <div class="action-icon">📤</div>
+                            <span class="action-label">إرسال تحويل</span>
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== WORKFORCE ===== -->
+    <div id="page-workforce" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-site">
+                    <span class="site-dot"></span>
+                    <span>موقع المشروع الأول</span>
+                </div>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-sites')">🔄 <span>تغيير الموقع</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">👷</span> تسجيل العمالة اليومية</h1>
+                    <button class="btn btn-outline btn-sm" onclick="showPage('page-dashboard')">← رجوع</button>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>📅 2026/02/15</h2>
+                        <span class="badge badge-success">✅ مسجل</span>
+                    </div>
+                    <form onsubmit="return false;">
+                        <div class="form-row" style="margin-bottom: 24px;">
+                            <div class="counter-group">
+                                <label>👷 عدد العمال</label>
+                                <div class="counter-controls">
+                                    <button type="button" class="counter-btn plus" onclick="changeCounter('w',1)">+</button>
+                                    <input type="number" id="w-counter" class="counter-value" value="24" min="0">
+                                    <button type="button" class="counter-btn minus" onclick="changeCounter('w',-1)">−</button>
+                                </div>
+                            </div>
+                            <div class="counter-group">
+                                <label>🔨 عدد الحرفيين</label>
+                                <div class="counter-controls">
+                                    <button type="button" class="counter-btn plus" onclick="changeCounter('c',1)">+</button>
+                                    <input type="number" id="c-counter" class="counter-value" value="8" min="0">
+                                    <button type="button" class="counter-btn minus" onclick="changeCounter('c',-1)">−</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-lg btn-block" onclick="showAlert()">📝 تحديث البيانات</button>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== TOOLS ===== -->
+    <div id="page-tools" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-site"><span class="site-dot"></span><span>موقع المشروع الأول</span></div>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-sites')">🔄 <span>تغيير الموقع</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">🔧</span> معدات الموقع</h1>
+                    <button class="btn btn-outline btn-sm" onclick="showPage('page-dashboard')">← رجوع</button>
+                </div>
+                <div class="card">
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead><tr><th>#</th><th>الأداة</th><th>الكمية</th><th>الحالة</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td style="font-weight:600;">مطرقة</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">12</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>2</td><td style="font-weight:600;">مثقاب كهربائي</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">5</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>3</td><td style="font-weight:600;">منشار دائري</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">3</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>4</td><td style="font-weight:600;">خلاطة خرسانة</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">2</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>5</td><td style="font-weight:600;">رافعة يدوية</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">4</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>6</td><td style="font-weight:600;">سلم ألمنيوم</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">6</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>7</td><td style="font-weight:600;">مولد كهرباء</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">1</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                                <tr><td>8</td><td style="font-weight:600;">ضاغط هواء</td><td><span style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);">2</span></td><td><span class="badge badge-success">متوفر</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== TRANSFERS ===== -->
+    <div id="page-transfers" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-site"><span class="site-dot"></span><span>موقع المشروع الأول</span></div>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-sites')">🔄 <span>تغيير الموقع</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">🔄</span> التحويلات</h1>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn btn-primary btn-sm">📤 إرسال تحويل جديد</button>
+                        <button class="btn btn-outline btn-sm" onclick="showPage('page-dashboard')">← رجوع</button>
+                    </div>
+                </div>
+                <div class="card" style="margin-bottom:20px;">
+                    <div class="card-header">
+                        <h2><span class="card-title-icon" style="background:var(--gradient-green);">📥</span> تحويلات واردة (2)</h2>
+                    </div>
+                    <div class="transfer-card">
+                        <div class="transfer-header">
+                            <div class="transfer-sites">
+                                <span>موقع المشروع الثاني</span>
+                                <span class="transfer-arrow">←</span>
+                                <span style="color:var(--accent-green);font-weight:700;">موقع المشروع الأول</span>
+                            </div>
+                            <span class="badge badge-warning">⏳ في الانتظار</span>
+                        </div>
+                        <div class="transfer-items-list">
+                            <div class="item-row"><span>مثقاب كهربائي</span><span style="font-weight:700;">3</span></div>
+                            <div class="item-row"><span>مطرقة</span><span style="font-weight:700;">5</span></div>
+                        </div>
+                        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+                            <small style="color:var(--text-muted);">بواسطة: manager1 | 2026/02/14 10:30</small>
+                            <button class="btn btn-success btn-sm">✅ تأكيد الاستلام</button>
+                        </div>
+                    </div>
+                    <div class="transfer-card">
+                        <div class="transfer-header">
+                            <div class="transfer-sites">
+                                <span>موقع المشروع الثالث</span>
+                                <span class="transfer-arrow">←</span>
+                                <span style="color:var(--accent-green);font-weight:700;">موقع المشروع الأول</span>
+                            </div>
+                            <span class="badge badge-warning">⏳ في الانتظار</span>
+                        </div>
+                        <div class="transfer-items-list">
+                            <div class="item-row"><span>سلم ألمنيوم</span><span style="font-weight:700;">2</span></div>
+                        </div>
+                        <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+                            <small style="color:var(--text-muted);">بواسطة: admin | 2026/02/15 08:15</small>
+                            <button class="btn btn-success btn-sm">✅ تأكيد الاستلام</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h2><span class="card-title-icon" style="background:var(--gradient-amber);">📤</span> التحويلات الصادرة</h2>
+                    </div>
+                    <div class="transfer-card">
+                        <div class="transfer-header">
+                            <div class="transfer-sites">
+                                <span style="color:var(--accent-blue);font-weight:700;">موقع المشروع الأول</span>
+                                <span class="transfer-arrow">→</span>
+                                <span>موقع المشروع الثاني</span>
+                            </div>
+                            <span class="badge badge-success">✅ تم الاستلام</span>
+                        </div>
+                        <div class="transfer-items-list">
+                            <div class="item-row"><span>خلاطة خرسانة</span><span style="font-weight:700;">1</span></div>
+                            <div class="item-row"><span>ضاغط هواء</span><span style="font-weight:700;">1</span></div>
+                        </div>
+                        <small style="color:var(--text-muted);display:block;margin-top:8px;">2026/02/13 14:20 | تم الاستلام: 2026/02/13 16:45</small>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <div id="page-admin" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-sites')">🔄 <span>تغيير الموقع</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">⚙️</span> لوحة التحكم</h1>
+                </div>
+                <nav class="admin-nav">
+                    <a href="#" class="active" onclick="return false;">📊 الرئيسية</a>
+                    <a href="#" onclick="showPage('page-admin-users'); return false;">👤 المستخدمين</a>
+                    <a href="#" onclick="return false;">🏗️ المواقع</a>
+                    <a href="#" onclick="return false;">🔧 الأدوات</a>
+                    <a href="#" onclick="return false;">📦 المخزون</a>
+                    <a href="#" onclick="return false;">📋 تقارير العمالة</a>
+                    <a href="#" onclick="return false;">🔄 تقارير التحويلات</a>
+                </nav>
+                <div class="dashboard-grid">
+                    <div class="stat-card"><div class="stat-icon blue">🏗️</div><div class="stat-info"><div class="stat-value">3</div><div class="stat-label">إجمالي المواقع</div></div></div>
+                    <div class="stat-card"><div class="stat-icon green">👤</div><div class="stat-info"><div class="stat-value">5</div><div class="stat-label">المستخدمين</div></div></div>
+                    <div class="stat-card"><div class="stat-icon amber">📋</div><div class="stat-info"><div class="stat-value">2 / 3</div><div class="stat-label">مواقع سجلت عمالة اليوم</div></div></div>
+                    <div class="stat-card"><div class="stat-icon purple">👷</div><div class="stat-info"><div class="stat-value">68</div><div class="stat-label">إجمالي العمالة اليوم</div></div></div>
+                    <div class="stat-card"><div class="stat-icon blue">👷</div><div class="stat-info"><div class="stat-value">48</div><div class="stat-label">عمال</div></div></div>
+                    <div class="stat-card"><div class="stat-icon green">🔨</div><div class="stat-info"><div class="stat-value">20</div><div class="stat-label">حرفيين</div></div></div>
+                    <div class="stat-card"><div class="stat-icon red">📦</div><div class="stat-info"><div class="stat-value">3</div><div class="stat-label">تحويلات معلقة</div></div></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN USERS ===== -->
+    <div id="page-admin-users" class="preview-section">
+        <div class="app-wrapper">
+            <nav class="navbar">
+                <a href="#" class="navbar-brand" onclick="return false;">
+                    <img src="images/logo.jpg" alt="تاج العمارة" class="logo-image logo-navbar">
+                    <span>تاج العمارة</span>
+                </a>
+                <div class="navbar-actions">
+                    <button class="nav-link" onclick="showPage('page-sites')">🔄 <span>تغيير الموقع</span></button>
+                    <button class="nav-link danger" onclick="showPage('page-login')">🚪 <span>خروج</span></button>
+                </div>
+            </nav>
+            <main class="main-content fade-in">
+                <div class="page-header">
+                    <h1><span class="header-icon">⚙️</span> إدارة المستخدمين</h1>
+                    <button class="btn btn-primary btn-sm">➕ مستخدم جديد</button>
+                </div>
+                <nav class="admin-nav">
+                    <a href="#" onclick="showPage('page-admin'); return false;">📊 الرئيسية</a>
+                    <a href="#" class="active" onclick="return false;">👤 المستخدمين</a>
+                    <a href="#" onclick="return false;">🏗️ المواقع</a>
+                    <a href="#" onclick="return false;">🔧 الأدوات</a>
+                    <a href="#" onclick="return false;">📦 المخزون</a>
+                    <a href="#" onclick="return false;">📋 تقارير العمالة</a>
+                    <a href="#" onclick="return false;">🔄 تقارير التحويلات</a>
+                </nav>
+                <div class="card">
+                    <div class="table-wrapper">
+                        <table class="table">
+                            <thead><tr><th>#</th><th>اسم المستخدم</th><th>الدور</th><th>الحالة</th><th>المواقع</th><th>الإجراءات</th></tr></thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td style="font-weight:600;">admin</td>
+                                    <td><span class="badge badge-primary">مسؤول</span></td>
+                                    <td><span class="badge badge-success">نشط</span></td>
+                                    <td><span class="badge badge-info" style="margin:2px;">موقع المشروع الأول</span><span class="badge badge-info" style="margin:2px;">موقع المشروع الثاني</span><span class="badge badge-info" style="margin:2px;">موقع المشروع الثالث</span></td>
+                                    <td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm">✏️ تعديل</button><button class="btn btn-warning btn-sm">🔑 تغيير PIN</button></div></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td style="font-weight:600;">محمد_أحمد</td>
+                                    <td><span class="badge badge-info">مدير موقع</span></td>
+                                    <td><span class="badge badge-success">نشط</span></td>
+                                    <td><span class="badge badge-info" style="margin:2px;">موقع المشروع الأول</span><span class="badge badge-info" style="margin:2px;">موقع المشروع الثاني</span></td>
+                                    <td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm">✏️ تعديل</button><button class="btn btn-warning btn-sm">🔑 تغيير PIN</button></div></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td style="font-weight:600;">خالد_سعيد</td>
+                                    <td><span class="badge badge-info">مدير موقع</span></td>
+                                    <td><span class="badge badge-danger">غير نشط</span></td>
+                                    <td><span class="badge badge-info" style="margin:2px;">موقع المشروع الثالث</span></td>
+                                    <td><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-sm">✏️ تعديل</button><button class="btn btn-warning btn-sm">🔑 تغيير PIN</button></div></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Preview Navigation -->
+    <nav class="preview-nav">
+        <button class="active" onclick="showPage('page-login')">🔐 الدخول</button>
+        <button onclick="showPage('page-sites')">📍 المواقع</button>
+        <button onclick="showPage('page-dashboard')">📊 لوحة الموقع</button>
+        <button onclick="showPage('page-workforce')">👷 العمالة</button>
+        <button onclick="showPage('page-tools')">🔧 المعدات</button>
+        <button onclick="showPage('page-transfers')">🔄 التحويلات</button>
+        <button onclick="showPage('page-admin')">⚙️ الإدارة</button>
+        <button onclick="showPage('page-admin-users')">👤 المستخدمون</button>
+    </nav>
+
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.preview-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('.preview-nav button').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function changeCounter(type, delta) {
+            const input = document.getElementById(type + '-counter');
+            let val = parseInt(input.value) || 0;
+            val = Math.max(0, val + delta);
+            input.value = val;
+        }
+
+        function showAlert() {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'alert alert-success';
+            alertDiv.innerHTML = '✅ تم حفظ بيانات العمالة بنجاح';
+            const main = document.querySelector('#page-workforce .main-content');
+            main.insertBefore(alertDiv, main.querySelector('.page-header'));
+            setTimeout(() => {
+                alertDiv.style.opacity = '0';
+                alertDiv.style.transform = 'translateY(-10px)';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
